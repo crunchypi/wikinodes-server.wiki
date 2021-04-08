@@ -88,7 +88,7 @@ curl http://ip:port/data/search/html/byid -d "{\"id\":4394}"
 <br><br>
 
 #### func (h *handler) checkRelsExist(w http.ResponseWriter, r *http.Request)
-checkRelsExist endpoint is used to check if article relationships exist and accepts a JSON with the form {rels:[][2]int} . The accepted data is a list of lists where index [0] represents a 'from' article id and index [0] represents a 'to' article id. In other words, if there are two articles in the database where the former has id 8, the latter has id 9, and the former has a link to the latter, then the query {rels:[[8,9]]} will return a list with a single true.
+checkRelsExist endpoint is used to check if article relationships exist and accepts a JSON with the form {rels:[][2]int} . The accepted data is a list of lists where index [0] represents a 'from' article id and index [0] represents a 'to' article id. In other words, if there are two articles in the database where the former has id 8, the latter has id 9, and the former has a link to the latter, then the query `{rels:[[8,9]]}` will return a list with a single true.
 ```
 # Curl example:
 curl http://ip:port/data/check/relsexist -d "{\"rels\":[[4394, 4395]]}"
