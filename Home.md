@@ -5,7 +5,7 @@ This is the 'index' page which is mainly used for explaining how the wiki can be
 ## Using this documentation: How do?
 On the right is a navigation bar which represents all Go packages, except for tests, ordered by how they appear in the repo (this also applies to different files within a module, since that's a thing in Go). The documentation/pages are generally structured like this:
 - A brief explanation/reason for why the package was created (context).
-- Types (if there are any in that pkg)
+- Types & interfaces. (if relevant)
 - Index of functions/methods.
 - Expansion of of the previous point + examples.
 
