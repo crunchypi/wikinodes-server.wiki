@@ -53,7 +53,7 @@ searchArticlesByID endpoint accepts a JSON option {id:int}, where the id is used
 # Curl example:
 curl http://ip:port/data/search/articles/byid -d "{\"id\":4279}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) searchArticlesByTitle(w http.ResponseWriter, r *http.Request)
 searchArticlesByTitle endpoint accepts a JSON option {title:string}, where the title is used to search a database for an article with that title.
@@ -61,7 +61,7 @@ searchArticlesByTitle endpoint accepts a JSON option {title:string}, where the t
 # Curl example:
 curl http://ip:port/data/search/articles/bytitle -d "{\"title\":\"Art\"}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) searchArticlesByContent(w http.ResponseWriter, r *http.Request)
 searchArticlesByContent endpoint accepts a JOSN option {str:string, limit:int}, where str is used to search a database for articles that have that string inside the bulk content (general search) -- the limit option limits the response.
@@ -69,7 +69,7 @@ searchArticlesByContent endpoint accepts a JOSN option {str:string, limit:int}, 
 # Curl example:
 curl http://ip:port/data/search/articles/bycontent -d "{\"str\":\"the\", \"limit\":1}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) searchArticlesByNeighs(w http.ResponseWriter, r *http.Request)
 searchArticlesByNeighs endpoint accepts a JSON option {id:int, limit:int}, where id searches for a database for an article 'A' with that id, then returns all neighbours of 'A' (hyperlinked from 'A') -- the limit option limits the result.
@@ -77,7 +77,7 @@ searchArticlesByNeighs endpoint accepts a JSON option {id:int, limit:int}, where
 # Curl example:
 curl http://ip:port/data/search/articles/byneigh -d "{\"id\":4394, \"limit\":1}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) searchHMLByID(w http.ResponseWriter, r *http.Request)
 searchHTMLByID endpoint accepts a JSON option {id:int}, where the id is used to search a database for an article. Then, the HTML content of that article is returned.
@@ -85,7 +85,7 @@ searchHTMLByID endpoint accepts a JSON option {id:int}, where the id is used to 
 # Curl example:
 curl http://ip:port/data/search/html/byid -d "{\"id\":4394}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) checkRelsExist(w http.ResponseWriter, r *http.Request)
 checkRelsExist endpoint is used to check if article relationships exist and accepts a JSON with the form {rels:[][2]int} . The accepted data is a list of lists where index [0] represents a 'from' article id and index [0] represents a 'to' article id. In other words, if there are two articles in the database where the former has id 8, the latter has id 9, and the former has a link to the latter, then the query `{rels:[[8,9]]}` will return a list with a single true.
@@ -93,7 +93,7 @@ checkRelsExist endpoint is used to check if article relationships exist and acce
 # Curl example:
 curl http://ip:port/data/check/relsexist -d "{\"rels\":[[4394, 4395]]}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) randomArticles(w http.ResponseWriter, r *http.Request)
 randomArticles endpoint accepts a JSON with form {limit:int}, where the limit specifies how many random articles to return.
@@ -101,7 +101,7 @@ randomArticles endpoint accepts a JSON with form {limit:int}, where the limit sp
 # Curl example:
 curl http://ip:port/data/random/articles -d "{\"limit\":1}"
 ```
-<br><br>
+<br>
 
 #### func (h *handler) midDOS(next http.Handler) http.Handler
 Middleware for automatically rejecting request that have exceeded their allowance. 
