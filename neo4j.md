@@ -19,7 +19,9 @@ This server uses Neo4j for storage of Wikipedia content and this pkg is written 
     - [```func (n *Neo4jManager) SearchArticlesHTMLByID(id int64) (string, error)```](#func-n-neo4jmanager-searcharticleshtmlbyidid-int64-string-error)
     - [```func (n *Neo4jManager) CheckRelsExistByIDs(relIDs [][2]int64) ([]bool, error)```](#func-n-neo4jmanager-checkrelsexistbyidsrelids-2int64-bool-error)
     - [```func (n *Neo4jManager) RandomArticles(amount int) ([]*WikiData, error)```](#func-n-neo4jmanager-randomarticlesamount-int-wikidata-error)
-
+    - [```func (n *Neo4jManager) unpackInt64(r neo4j.Result, alias string) (int64, bool)```](#func-n-neo4jmanager-unpackint64r-neo4jresult-alias-string-int64-bool)
+    - [```func (n *Neo4jManager) unpackString(r neo4j.Result, alias string) (string, bool)```](#func-n-neo4jmanager-unpackstringr-neo4jresult-alias-string-string-bool)
+    - [```func (n *Neo4jManager) unpackWikiData(r neo4j.Result, aliasID, aliasTitle string) (*db.WikiData, bool)```](#func-n-neo4jmanager-unpackwikidatar-neo4jresult-aliasid-aliastitle-string-dbwikidata-bool)
 ----
 ## 4: Details.
 
@@ -73,4 +75,16 @@ RandomArticles will return a specified amount of randomly picked articles.
 
 #### func (n *Neo4jManager) IncrementRel(vID, wID int64) error
 IncrementRel increments the relationship between two nodes with the given IDs. The incremented relationship is of type HYPERLINKS, where property is 'lookups'. This method is intended to be used for increments such for the purpose of treating the graph as a markov-chain (for article recommendation). Note, the 'lookups' property does not need to exist before using this method.
+<br><br>
+
+#### func (n *Neo4jManager) unpackInt64(r neo4j.Result, alias string) (int64, bool)
+Unpack into int64, using the alias specified in CQL.
+<br><br>
+
+#### func (n *Neo4jManager) unpackString(r neo4j.Result, alias string) (string, bool)
+Unpack into string, using the alias specified in CQL.
+<br><br>
+
+#### func (n *Neo4jManager) unpackWikiData(r neo4j.Result, aliasID, aliasTitle string) (*db.WikiData, bool)
+Unpack neo4j result into db.WikiDataBrief. Aliases are the string aliases used in the CQL.
 <br><br>
