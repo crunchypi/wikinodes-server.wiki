@@ -4,12 +4,12 @@ This server uses a couple of databases and this pkg is a container for code rela
 
 ----
 ## 2: Types & interfaces.
-- [```type StoredWikiManager interface```](#typeStoredWikiManagerinterface) (specifies how main db should be accessed for wiki content)
-- [```type CacheManager interface```](#typeCacheManagerinterface) (specifies IP caching for API spam mitigation and article recommendation)
-- [```type WikiData struct```](#typeWikiDatastruct) (simple data carrier for default wiki article data)
+- [```type StoredWikiManager interface```](#type-storedwikimanager-interface) (specifies how main db should be accessed for wiki content)
+- [```type CacheManager interface```](#type-cachemanager-interface) (specifies IP caching for API spam mitigation and article recommendation)
+- [```type WikiData struct```](#type-wikidata-struct) (simple data carrier for default wiki article data)
 ----
 ## 3: Index.
-- [```type StoredWikiManager interface```](#typeStoredWikiManagerinterface)
+- [```type StoredWikiManager interface```](#type-storedwikimanager-interface)
     - [```SearchArticlesByID(id int64) ([]*WikiData, error)```](#searcharticlesbyidid-int64-wikidata-error)
     - [```SearchArticlesByTitle(title string) ([]*WikiData, error)```](#searcharticlesbytitletitle-string-wikidata-error)
     - [```SearchArticlesByContent(str string, limit int) ([]*WikiData, error)```](#searcharticlesbycontentstr-string-limit-int-wikidata-error)
@@ -19,12 +19,12 @@ This server uses a couple of databases and this pkg is a container for code rela
     - [```RandomArticles(amount int) ([]*WikiData, error)```](#randomarticlesamount-int-wikidata-error)
     - [```IncrementRel(vID, wID int64) error```](#incrementrelvid-wid-int64-error)
 
-- [```type CacheManager interface```](#typeCacheManagerinterface)
+- [```type CacheManager interface```](#type-cachemanager-interface)
     - [```SetLastQueryID(ip string, id int64) bool```](#setlastqueryidip-string-id-int64-bool)
     - [```LastQueryID(ip string) (int64, bool)```](#lastqueryidip-string-int64-bool)
     - [```CheckRegDOSIP(ip string) (bool, error)```](#checkregdosipip-string-bool-error)
 
-- [```type WikiData struct```](#typeWikiDatastruct)
+- [```type WikiData struct```](#type-wikidata-struct)
 
 ----
 ## 4: Details.
