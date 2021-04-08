@@ -73,12 +73,21 @@ IncrementRel increments the relationship between two nodes with the given IDs. T
 
 ----
 ### type CacheManager interface
+CacheManager specifies interface for using a cache for service improvements. Specifically, it is used for caching IPs as a mitigation against API spam & it is used to keep track graph paths (Wikipedia exploration) so article recommendation is possible.
+<br><br>
 
 #### SetLastQueryID(ip string, id int64) bool
+SetLastQueryID tries to set a query id for an ip. Intended to be used for keeping track of which Wikipedia Articles a front-end client searches for, for the purpose of article recommendation.
+<br><br>
 
 #### LastQueryID(ip string) (int64, bool)
+LastQueryID is the counterpart of SetLastQueryID, it simply tries to retrieve a Wikipedia Article for a given IP.
+<br><br>
 
 #### CheckRegDOSIP(ip string) (bool, error)
+Used to prevent service spam. Calling this method will increment the counter for an IP and check if it has exceeded an allowance over a time period (see pkg vars dosguardAllowance & dosguardExpiration). If True is returned, then the IP is good for more requests.
+<br><br>
 
 ----
 ### type WikiData struct
+WikiData represents a packet of 'normal' data retrieved from the database for normal front-end operations. This does not include the html because that must be fetched separately, as that is relatively rare.
